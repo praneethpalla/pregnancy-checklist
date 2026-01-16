@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>37 Week Pregnancy Checklist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .progress-container {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .progress-text {
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .checklist-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .checklist-item.completed {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            margin-right: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .checklist-item.completed .checkbox {
+            background: #28a745;
+            border-color: #28a745;
+        }
+        
+        .checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .checklist-item.completed .checkbox::after {
+            opacity: 1;
+        }
+        
+        .item-text {
+            flex: 1;
+            line-height: 1.6;
+            color: #495057;
+        }
+        
+        .checklist-item.completed .item-text {
+            color: #155724;
+        }
+        
+        .subcategory {
+            font-weight: 600;
+            color: #764ba2;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .important-numbers {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .important-numbers h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .important-numbers div {
+            padding: 5px 0;
+            color: #856404;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .info-box h4 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+        
+        .info-box div {
+            padding: 5px 0;
+            color: #0c5460;
+            line-height: 1.6;
+        }
+        
+        .reset-button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+        }
+        
+        .reset-button:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+        
+        .emoji {
+            font-size: 1.3em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤰 37 Week Pregnancy Checklist</h1>
+            <p>Surrey Memorial Hospital - Family Birthing Unit</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-text">Progress: <span id="progress-text">0/0 (0%)</span></div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill">0%</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Hospital & Birth Preparation -->
+            <div class="section">
+                <h2 class="section-title"><span class="emoji">🏥</span> Hospital & Birth Preparation</h2>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Save hospital address and entrance info (Surrey Memorial Hospital, 2nd floor Family Birthing Unit, South entrance off 94A Avenue near Dairy Queen)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Practice the route to hospital and time it during rush hour</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Identify backup routes in case of traffic</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Ensure car seat is properly installed (nurses will check before discharge)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Practice buckling baby into car seat</div>
+                </div>
+                
+                <div class="important-numbers">
+                    <h4>📞 Important Numbers to Save:</h4>
+                    <div><strong>Fraser Health Virtual Care (10AM-10PM):</strong> 1-800-314-0999</div>
+                    <div><strong>General Health Line:</strong> 811</div>
+                    <div><strong>Your Doctor's Office:</strong> _______________</div>
+                </div>
+                
+                <div class="info-box" style="margin-top: 15px;">
+                    <h4>✅ GBS Status: NEGATIVE</h4>
+                    <div>Great news! Since your GBS test came back negative, you won't need antibiotics during labor. If your water breaks, you should still go to the hospital but there's no urgent need for immediate antibiotics like there would be with a positive GBS result.</div>
+                </div>
+            </div>
+            
+            <!-- Hospital Bag -->
+            <div class="section">
+                <h2 class="section-title"><span class="emoji">🎒</span> Hospital Bag</h2>
+                
+                <div class="subcategory">For Labour:</div>
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Snacks and drinks for labour (for you and support person)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Music/entertainment for early labour</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Comfortable clothes to labour in</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Socks (hospital floors can be cold)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Phone chargers</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">2 small towels and 2 hand towels</div>
+                </div>
+                
+                <div class="subcategory">For Support Person/Visitor:</div>
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Pillow and blanket for support person</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Change of clothes for support person (for 24-hour stay)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Toiletries for support person (toothbrush, deodorant, etc.)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Extra snacks and drinks for support person</div>
+                </div>
+                
+                <div class="subcategory">For Mom:</div>
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Toiletries (toothbrush, toothpaste, deodorant, shampoo, etc.)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Comfortable clothes to go home in</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Extra underwear</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Nipple cream (hospital has some but good to have at home)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Comfortable nursing bra (if planning to breastfeed)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Frida Mom postpartum recovery kit</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Extra maternity pads (beyond what's in Frida kit)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Comfortable loose pants or dress for going home</div>
+                </div>
+                
+                <div class="subcategory">For Baby:</div>
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Baby clothes (newborn and 0-3 months sizes)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Baby blanket</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Season-appropriate outfit for going home</div>
+                </div>
+                
+                <div class="subcategory">Documents:</div>
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Document folder for baby documents and Pavana's health file</div>
+                </div>
+                
+                <div class="info-box" style="margin-top: 15px;">
+                    <h4>ℹ️ What Hospital Provides:</h4>
+                    <div>Hospital provides: underwear, pads, towels, diapers, wipes, towels to wrap baby, and bassinet. You don't need to pack these items!</div>
+                </div>
+            </div>
+            
+            <!-- Support Person/Attendant Preparation -->
+            <div class="section">
+                <h2 class="section-title"><span class="emoji">🤝</span> Support Person/Attendant Checklist</h2>
+                
+                <div class="subcategory">Before Labour Starts:</div>
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Support person knows route to Surrey Memorial Hospital (South entrance, 94A Avenue)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Support person has hospital phone numbers saved (Fraser Health Virtual Care: 1-800-314-0999, 811)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Support person knows early labour comfort techniques (massage, counter-pressure, breathing support)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Support person understands when to go to hospital (active labour signs)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Support person knows their role: advocate, comfort provider, reminder to rest/eat/hydrate</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Discuss birth preferences together</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Support person knows how to time contractions</div>
+                </div>
+                
+                <div class="subcategory">Support Person's Hospital Bag:</div>
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Comfortable clothes (layers - hospital can be warm or cold)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Change of clothes for 24-hour stay</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Pillow and blanket</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Toiletries (toothbrush, toothpaste, deodorant, face wash)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Snacks and drinks (high energy snacks like nuts, granola bars, fruit)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Phone charger and portable battery pack</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Cash/credit card for hospital cafeteria or vending machines</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Entertainment (book, tablet, headphones for downtime)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Slippers or comfortable shoes</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Medications they take regularly</div>
+                </div>
+                
+                <div class="subcategory">Support Person's Responsibilities:</div>
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Keep track of contraction timing (use app or write down)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Help mom stay hydrated and fed during early labour</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Be the advocate - communicate with medical team on mom's behalf if needed</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Take photos/videos (if mom wants) after delivery</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Support person knows they can cut the umbilical cord (optional, if they want to)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Help with first diaper change and baby care (nurses will teach)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Coordinate with other visitors (remember: 2 visitors allowed, can take turns)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Notify family/friends of birth (after mom is ready)</div>
+                </div>
+                
+                <div class="info-box" style="margin-top: 15px;">
+                    <h4>📝 Important Reminders for Support Person:</h4>
+                    <div><strong>Triage:</strong> Only 1 visitor allowed during initial assessment</div>
+                    <div><strong>Labour & Postpartum Room:</strong> 2 visitors allowed (children not included), but can take turns</div>
+                    <div><strong>C-Section:</strong> Only 1 support person allowed in operating room</div>
+                    <div><strong>Hospital Stay:</strong> You'll have a bed/chair to sleep in the same room</div>
+                    <div><strong>Be Patient:</strong> Labour can last hours to days - pace yourself and rest when mom rests</div>
+                </div>
+            </div>
+            
+            <!-- Home Preparation -->
+            <div class="section">
+                <h2 class="section-title"><span class="emoji">🏠</span> Home Preparation</h2>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Stock up on easy meals and snacks</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Wash and prepare baby clothes</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Set up bassinet/sleeping area for baby</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Stock up on diapers, wipes, and baby essentials</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Prepare or purchase freezer meals for after birth</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Set up diaper changing station</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Have breastfeeding pillow ready at home (if planning to breastfeed - NOT needed for hospital)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Set up comfortable nursing/feeding station with pillows</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Have maternity pads at home for postpartum (✓ Frida Mom Kit purchased!)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Pack Frida Mom postpartum recovery kit in hospital bag</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Arrange help/support for first few weeks at home</div>
+                </div>
+            </div>
+            
+            <!-- Knowledge & Planning -->
+            <div class="section">
+                <h2 class="section-title"><span class="emoji">📚</span> Labour Knowledge & Planning</h2>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Review signs of labour (regular contractions, water breaking, bloody show)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Understand when to go to hospital: ACTIVE labour (contractions strong, close together, cervix over 4cm)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Know that early labour is best done at home (can last 2-3 days)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Know to call/go in if water breaks (even without contractions)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Understand you'll go to Triage first for assessment (medical priority, not first-come-first-serve)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Discuss birth preferences with support person</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Review pain management options (comfort measures, nitrous oxide, IV narcotics, epidural)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Know pushing positions to try (water skiing, hands and knees, side lying)</div>
+                </div>
+                
+                <div class="info-box" style="margin-top: 15px;">
+                    <h4>⏰ When to Go to Hospital:</h4>
+                    <div><strong>Go in for ACTIVE labour:</strong> Strong contractions that are regular, close together (3-5 minutes apart), lasting 60+ seconds, for at least an hour</div>
+                    <div><strong>Also go in if:</strong> Water breaks, heavy bleeding, decreased fetal movement, or severe pain</div>
+                    <div><strong>Stay home for early labour:</strong> Mild/moderate contractions that are irregular or far apart (5-20 minutes)</div>
+                </div>
+            </div>
+            
+            <!-- Medical & Postpartum -->
+            <div class="section">
+                <h2 class="section-title"><span class="emoji">⚕️</span> Medical & Postpartum Planning</h2>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Confirm you have a family doctor or pediatrician for baby's care</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">If no family doctor, hospital will arrange care for first 6 weeks</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Understand postpartum stay: 24 hours for vaginal birth, 48 hours for C-section</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Know that midwife will visit at home Day 1 or 2 (if participating in midwife postpartum care)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Expect a public health nurse phone call 2-3 days after discharge</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Know baby will need check-up within first week</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Review signs of baby blues vs postpartum depression</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Save postpartum support numbers (Pacific Support Society: 604-255-7999, Postpartum.org)</div>
+                </div>
+                
+                <div class="info-box" style="margin-top: 15px;">
+                    <h4>💊 Routine Medications at Delivery:</h4>
+                    <div><strong>For Mom:</strong> Oxytocin injection in leg to decrease postpartum hemorrhage</div>
+                    <div><strong>For Baby:</strong> Vitamin K (decrease bleeding risk) + Erythromycin eye drops (infection prevention)</div>
+                </div>
+            </div>
+            
+            <!-- Resources & Support -->
+            <div class="section">
+                <h2 class="section-title"><span class="emoji">🤝</span> Resources & Support</h2>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Sign up for SmartParent text messaging program (evidence-based info timed to baby's age)</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Register for The Pregnancy HUB (FREE program with resources, events, support groups) - www.pregnancyHUB.org</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Watch Surrey Memorial Hospital Family Birthing Unit tour on YouTube</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Identify lactation consultant resources if planning to breastfeed</div>
+                </div>
+            </div>
+            
+            <!-- Questions for Doctor -->
+            <div class="section">
+                <h2 class="section-title"><span class="emoji">❓</span> Questions for Next Doctor Appointment</h2>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Ask about specific signs that should prompt immediate hospital visit</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Discuss induction plan if going past 41 weeks</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Ask about any specific concerns for your pregnancy</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleItem(this)">
+                    <div class="checkbox"></div>
+                    <div class="item-text">Clarify postpartum follow-up plan</div>
+                </div>
+            </div>
+            
+            <button class="reset-button" onclick="resetAll()">Reset All Items</button>
+        </div>
+    </div>
+
+    <script>
+        // Load saved state from localStorage
+        function loadState() {
+            const items = document.querySelectorAll('.checklist-item');
+            items.forEach((item, index) => {
+                const isCompleted = localStorage.getItem(`item-${index}`) === 'true';
+                if (isCompleted) {
+                    item.classList.add('completed');
+                }
+            });
+            updateProgress();
+        }
+        
+        // Toggle item completion
+        function toggleItem(element) {
+            element.classList.toggle('completed');
+            
+            // Save state
+            const items = Array.from(document.querySelectorAll('.checklist-item'));
+            const index = items.indexOf(element);
+            localStorage.setItem(`item-${index}`, element.classList.contains('completed'));
+            
+            updateProgress();
+        }
+        
+        // Update progress bar
+        function updateProgress() {
+            const items = document.querySelectorAll('.checklist-item');
+            const completed = document.querySelectorAll('.checklist-item.completed');
+            const total = items.length;
+            const completedCount = completed.length;
+            const percentage = Math.round((completedCount / total) * 100);
+            
+            document.getElementById('progress-text').textContent = `${completedCount}/${total} (${percentage}%)`;
+            document.getElementById('progress-fill').style.width = `${percentage}%`;
+            document.getElementById('progress-fill').textContent = `${percentage}%`;
+        }
+        
+        // Reset all items
+        function resetAll() {
+            if (confirm('Are you sure you want to reset all items? This cannot be undone.')) {
+                const items = document.querySelectorAll('.checklist-item');
+                items.forEach((item, index) => {
+                    item.classList.remove('completed');
+                    localStorage.removeItem(`item-${index}`);
+                });
+                updateProgress();
+            }
+        }
+        
+        // Load state when page loads
+        window.addEventListener('load', loadState);
+    </script>
+</body>
+</html>
