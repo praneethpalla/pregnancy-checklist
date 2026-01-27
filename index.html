@@ -282,8 +282,23 @@
                 </div>
                 
                 <div class="info-box" style="margin-top: 15px;">
-                    <h4>✅ GBS Status: NEGATIVE</h4>
-                    <div>Great news! Since your GBS test came back negative, you won't need antibiotics during labor. If your water breaks, you should still go to the hospital but there's no urgent need for immediate antibiotics like there would be with a positive GBS result.</div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h4 style="margin: 0;">GBS Status</h4>
+                        <div style="display: flex; gap: 10px;">
+                            <button id="gbs-positive-btn" onclick="setGBSStatus('positive')" style="padding: 8px 16px; border: 2px solid #ccc; background: white; cursor: pointer; border-radius: 5px; font-weight: bold;">POSITIVE</button>
+                            <button id="gbs-negative-btn" onclick="setGBSStatus('negative')" style="padding: 8px 16px; border: 2px solid #667eea; background: #667eea; color: white; cursor: pointer; border-radius: 5px; font-weight: bold;">NEGATIVE</button>
+                        </div>
+                    </div>
+                    <div id="gbs-content">
+                        <div id="gbs-negative-content">
+                            <h5 style="color: #28a745;">✅ GBS Status: NEGATIVE</h5>
+                            <div>Great news! Since your GBS test came back negative, you won't need antibiotics during labor. If your water breaks, you should still go to the hospital but there's no urgent need for immediate antibiotics like there would be with a positive GBS result.</div>
+                        </div>
+                        <div id="gbs-positive-content" style="display: none;">
+                            <h5 style="color: #dc3545;">⚠️ GBS Status: POSITIVE</h5>
+                            <div>Your GBS test came back positive. You will need intravenous antibiotics during labor to prevent infection. Make sure to inform the hospital staff immediately upon arrival. Antibiotics will typically be given every 4 hours until delivery.</div>
+                        </div>
+                    </div>
                 </div>
             </div>
             
@@ -772,6 +787,41 @@
     </div>
 
     <script>
+        // Initialize GBS status
+        let gbsStatus = localStorage.getItem('gbs-status') || 'negative';
+        
+        // Set GBS Status
+        function setGBSStatus(status) {
+            gbsStatus = status;
+            localStorage.setItem('gbs-status', status);
+            
+            // Update button styles
+            const positiveBtn = document.getElementById('gbs-positive-btn');
+            const negativeBtn = document.getElementById('gbs-negative-btn');
+            const positiveContent = document.getElementById('gbs-positive-content');
+            const negativeContent = document.getElementById('gbs-negative-content');
+            
+            if (status === 'positive') {
+                positiveBtn.style.background = '#dc3545';
+                positiveBtn.style.color = 'white';
+                positiveBtn.style.borderColor = '#dc3545';
+                negativeBtn.style.background = 'white';
+                negativeBtn.style.color = 'black';
+                negativeBtn.style.borderColor = '#ccc';
+                positiveContent.style.display = 'block';
+                negativeContent.style.display = 'none';
+            } else {
+                negativeBtn.style.background = '#667eea';
+                negativeBtn.style.color = 'white';
+                negativeBtn.style.borderColor = '#667eea';
+                positiveBtn.style.background = 'white';
+                positiveBtn.style.color = 'black';
+                positiveBtn.style.borderColor = '#ccc';
+                negativeContent.style.display = 'block';
+                positiveContent.style.display = 'none';
+            }
+        }
+        
         // Load saved state from localStorage
         function loadState() {
             const items = document.querySelectorAll('.checklist-item');
@@ -822,7 +872,10 @@
         }
         
         // Load state when page loads
-        window.addEventListener('load', loadState);
+        window.addEventListener('load', function() {
+            loadState();
+            setGBSStatus(gbsStatus);
+        });
     </script>
 </body>
 </html>
